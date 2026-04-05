@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#050b12">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="4dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⬡"
+                android:textColor="#00f5a0"
+                android:textSize="28sp"
+                android:layout_marginEnd="10dp"/>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="MediTwin AI"
+                    android:textColor="#d0e8f5"
+                    android:textSize="20sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="PRESAGE SMARTSPECTRA"
+                    android:textColor="#00f5a0"
+                    android:textSize="10sp"
+                    android:letterSpacing="0.2"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#1a3a52"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Connection card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_bg"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CONNECTION"
+                android:textColor="#00f5a0"
+                android:textSize="10sp"
+                android:letterSpacing="0.2"
+                android:layout_marginBottom="10dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Flask Server IP"
+                android:textColor="#5a7a90"
+                android:textSize="11sp"
+                android:layout_marginBottom="4dp"/>
+
+            <EditText
+                android:id="@+id/etServerUrl"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="http://192.168.47.196:5000"
+                android:textColor="#00f5a0"
+                android:textColorHint="#5a7a90"
+                android:background="@drawable/input_bg"
+                android:padding="10dp"
+                android:inputType="textUri"
+                android:fontFamily="monospace"
+                android:textSize="12sp"
+                android:layout_marginBottom="10dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="User ID"
+                android:textColor="#5a7a90"
+                android:textSize="11sp"
+                android:layout_marginBottom="4dp"/>
+
+            <EditText
+                android:id="@+id/etUserId"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="paste your MediTwin user ID"
+                android:textColor="#00f5a0"
+                android:textColorHint="#5a7a90"
+                android:background="@drawable/input_bg"
+                android:padding="10dp"
+                android:fontFamily="monospace"
+                android:textSize="11sp"/>
+        </LinearLayout>
+
+        <!-- Camera scan card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_bg"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CAMERA SCAN"
+                android:textColor="#00f5a0"
+                android:textSize="10sp"
+                android:letterSpacing="0.2"
+                android:layout_marginBottom="10dp"/>
+
+            <com.presagetech.smartspectra.SmartSpectraView
+                android:id="@+id/smartSpectraView"
+                android:layout_width="match_parent"
+                android:layout_height="300dp"
+                android:background="#0a1520"/>
+        </LinearLayout>
+
+        <!-- Vitals result card -->
+        <LinearLayout
+            android:id="@+id/vitalsCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_teal"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="DETECTED VITALS"
+                android:textColor="#00f5a0"
+                android:textSize="10sp"
+                android:letterSpacing="0.2"
+                android:layout_marginBottom="10dp"/>
+
+            <TextView
+                android:id="@+id/tvVitals"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#d0e8f5"
+                android:textSize="14sp"
+                android:fontFamily="monospace"
+                android:lineSpacingExtra="8dp"/>
+        </LinearLayout>
+
+        <!-- Status -->
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ready — complete a scan first"
+            android:textColor="#5a7a90"
+            android:textSize="12sp"
+            android:fontFamily="monospace"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- Send button -->
+        <Button
+            android:id="@+id/btnSend"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="⬡  Send Vitals to MediTwin"
+            android:backgroundTint="#00f5a0"
+            android:textColor="#050b12"
+            android:textStyle="bold"
+            android:textSize="15sp"
+            android:enabled="false"
+            android:stateListAnimator="@null"/>
+
+    </LinearLayout>
+</ScrollView>
